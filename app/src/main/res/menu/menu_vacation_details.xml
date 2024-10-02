@@ -5,7 +5,7 @@
         android:id="@+id/vacationsave"/>
     <item android:title="Delete Vacation"
         android:id="@+id/vacationdelete"/>
-    <item android:title="Share Note"
+    <item android:title="Share"
         android:orderInCategory="100"
         android:id="@+id/vacationshare"/>
     <item android:title="Notify"

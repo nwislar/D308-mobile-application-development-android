@@ -215,8 +215,8 @@ public class VacationDetails extends AppCompatActivity {
         if (item.getItemId() == R.id.vacationshare) {
             Intent sentIntent= new Intent();
             sentIntent.setAction(Intent.ACTION_SEND);
-            sentIntent.putExtra(Intent.EXTRA_TEXT, editNote.getText().toString()+ "EXTRA_TEXT");
-            sentIntent.putExtra(Intent.EXTRA_TITLE, editNote.getText().toString()+ "EXTRA_TITLE");
+//            sentIntent.putExtra(Intent.EXTRA_TEXT, editNote.getText().toString()+ "EXTRA_TEXT");
+//            sentIntent.putExtra(Intent.EXTRA_TITLE, editNote.getText().toString()+ "EXTRA_TITLE");
             sentIntent.setType("text/plain");
             Intent shareIntent=Intent.createChooser(sentIntent,null);
             startActivity(shareIntent);
@@ -237,15 +237,15 @@ public class VacationDetails extends AppCompatActivity {
             }
             Long trigger = myStartDate.getTime();
             Intent intent = new Intent(VacationDetails.this, MyReceiver.class);
-            intent.putExtra("key", "Your vacation: " + findViewById(R.id.vacationName) + "begins today!");
-            PendingIntent sender = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
+            intent.putExtra("key", "Your vacation: " + editName.getText().toString() + "begins today!");
+            PendingIntent sender = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
 
             Long trigger1 = myEndDate.getTime();
             Intent intent1 = new Intent(VacationDetails.this, MyReceiver.class);
-            intent1.putExtra("key", "Your vacation: " + findViewById(R.id.vacationName) + "ends today!");
-            PendingIntent sender1 = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent1, PendingIntent.FLAG_IMMUTABLE);
+            intent1.putExtra("key", "Your vacation: " + editName.getText().toString() + "ends today!");
+            PendingIntent sender1 = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent1, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarmManager1 = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             alarmManager1.set(AlarmManager.RTC_WAKEUP, trigger1, sender1);
             return true;
