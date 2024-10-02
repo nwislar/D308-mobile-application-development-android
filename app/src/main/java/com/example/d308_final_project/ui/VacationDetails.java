@@ -237,18 +237,19 @@ public class VacationDetails extends AppCompatActivity {
             }
             Long trigger = myStartDate.getTime();
             Intent intent = new Intent(VacationDetails.this, MyReceiver.class);
-            intent.putExtra("key", "Your vacation: " + editName.getText().toString() + "begins today!");
+            intent.putExtra("key", "Your vacation: " + editName.getText().toString() + " begins today!");
             PendingIntent sender = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
 
             Long trigger1 = myEndDate.getTime();
             Intent intent1 = new Intent(VacationDetails.this, MyReceiver.class);
-            intent1.putExtra("key", "Your vacation: " + editName.getText().toString() + "ends today!");
+            intent1.putExtra("key", "Your vacation: " + editName.getText().toString() + " ends today!");
             PendingIntent sender1 = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent1, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarmManager1 = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             alarmManager1.set(AlarmManager.RTC_WAKEUP, trigger1, sender1);
             return true;
+
         }
         if(item.getItemId()== R.id.vacationdelete){
             for(Vacation vacation:repository.getmAllVacations()){
@@ -283,6 +284,6 @@ public class VacationDetails extends AppCompatActivity {
         }
         excursionAdapter.setExcursions(filteredExcursions);
 
-        //Toast.makeText(VacationDetails.this,"refresh list",Toast.LENGTH_LONG).show();
+
     }
 }
