@@ -183,7 +183,7 @@ public class ExcursionDetails extends AppCompatActivity{
             }
             Long trigger = myDate.getTime();
             Intent intent = new Intent(ExcursionDetails.this, MyReceiver.class);
-            intent.putExtra("key", "Your excursion: " + findViewById(R.id.excursionName) + "is today!");
+            intent.putExtra("key", "Your excursion: " + editName.getText().toString() + "is today!");
             PendingIntent sender=PendingIntent.getBroadcast(ExcursionDetails.this,++MainActivity.numAlert, intent,PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             alarmManager.set(AlarmManager.RTC_WAKEUP, trigger,sender);
