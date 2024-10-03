@@ -215,8 +215,8 @@ public class VacationDetails extends AppCompatActivity {
         if (item.getItemId() == R.id.vacationshare) {
             Intent sentIntent= new Intent();
             sentIntent.setAction(Intent.ACTION_SEND);
-//            sentIntent.putExtra(Intent.EXTRA_TEXT, editNote.getText().toString()+ "EXTRA_TEXT");
-//            sentIntent.putExtra(Intent.EXTRA_TITLE, editNote.getText().toString()+ "EXTRA_TITLE");
+            sentIntent.putExtra(Intent.EXTRA_TEXT, editStartDate.getText().toString()+ " through " + editEndDate.getText().toString());
+            sentIntent.putExtra(Intent.EXTRA_TITLE, "Vacation: " + editName.getText().toString());
             sentIntent.setType("text/plain");
             Intent shareIntent=Intent.createChooser(sentIntent,null);
             startActivity(shareIntent);
